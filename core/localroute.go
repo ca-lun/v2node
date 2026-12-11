@@ -56,7 +56,7 @@ func BuildLocalOutbounds(config *LocalRouteConfig) ([]*core.OutboundHandlerConfi
 	for i := range config.Outbounds {
 		built, err := config.Outbounds[i].Build()
 		if err != nil {
-			log.Warnf("Build local outbound %d error: %v", i, err)
+			log.WithError(err).WithField("outbound", config.Outbounds[i].Tag).Error("Failed to build local outbound")
 			continue
 		}
 		outbounds = append(outbounds, built)
